@@ -1,7 +1,11 @@
+import { useCountdown } from '../hooks/useCountdown.js';
 import ApplyButton from './ApplyButton.jsx';
 
 // 히어로를 지나면 위에서 내려오는 카운트다운 바(데스크톱)
-export function PinBar({ cd, visible }) {
+// cd를 넘기지 않으면 공용 시계로 1초마다 스스로 갱신한다.
+export function PinBar({ cd: given, visible }) {
+  const live = useCountdown();
+  const cd = given ?? live;
   const units = [
     [cd.d, '일'],
     [cd.h, '시간'],
@@ -28,7 +32,9 @@ export function PinBar({ cd, visible }) {
 }
 
 // 모바일 화면 아래에 늘 붙어 있는 바
-export function MobileBar({ cd }) {
+export function MobileBar({ cd: given }) {
+  const live = useCountdown();
+  const cd = given ?? live;
   return (
     <div className="mbar" role="region" aria-label="행사까지 남은 시간">
       <span className="mbar-info">

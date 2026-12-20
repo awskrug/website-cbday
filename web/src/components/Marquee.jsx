@@ -8,7 +8,7 @@ const ITEMS = [
 export default function Marquee() {
   // 두 번 이어 붙여 -50%까지 흘리면 끊김 없이 돈다.
   return (
-    <div className="strip" aria-hidden="true">
+    <div className="strip" aria-hidden="true" data-pausable>
       <div className="marq">
         {[...ITEMS, ...ITEMS].map((text, i) => (
           <span key={i} className="marq-item">

@@ -1,7 +1,11 @@
 import { EVENT, VENUE } from '../data.js';
 
 // 캔버스의 바코드 막대 폭(px). 짝수 번째만 칠한다.
-const BARS = [4, 2, 6, 2, 3, 2, 4, 6, 2, 2, 4, 3, 2, 6, 2, 4, 2, 3, 6, 2, 4, 2, 2, 4, 3, 2, 6, 2];
+// 막대와 빈칸 너비(px)를 번갈아 적는다. 짝수 칸이 막대.
+const BARS = [
+  3, 3, 1, 2, 1, 1, 2, 2, 3, 3, 1, 2, 4, 2, 3, 2, 1, 3, 1, 1, 2, 1, 2, 1, 3, 2, 4, 1, 3, 3, 2, 2, 4, 3, 4, 2, 4, 1, 4, 2, 4,
+  3, 3, 1, 2, 3, 1, 2, 1, 1, 2, 2, 4, 2, 4, 1, 2, 2, 3, 3, 2, 3, 2, 2, 2, 2, 1, 3, 1, 3, 1, 2, 4, 2, 1, 2, 3,
+];
 
 export default function Venue({ venue = VENUE }) {
   return (
@@ -22,7 +26,7 @@ export default function Venue({ venue = VENUE }) {
             </a>
           </div>
         </div>
-        <div className="venue-card-wrap">
+        <div className="venue-card-wrap" data-reveal>
           <div className="tape venue-tape" aria-hidden="true" />
           <div className="paper-card">
             <div className="venue-card-head">

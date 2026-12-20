@@ -17,7 +17,7 @@ export default function Hero() {
   const [run, setRun] = useState(true);
   const { dateShort, dateBig } = formatDates(EVENT.date);
   return (
-    <section id="top" className={run ? 'hero-run' : ''}>
+    <section id="top" className={run ? 'hero-run' : ''} data-pausable>
       <div className="backline" aria-hidden="true" />
       <div className="parcels" aria-hidden="true">
         {[0, 1800].flatMap((offset) =>

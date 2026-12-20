@@ -14,9 +14,9 @@ function Group({ title, list, hero = false, later = false }) {
         </span>
         <span className="group-line" aria-hidden="true" />
       </div>
-      <div className="speaker-grid">
-        {list.map((s) => (
-          <SpeakerCard key={`${s.name}-${s.talk}`} speaker={s} hero={hero} />
+      <div className="speaker-grid" data-reveal>
+        {list.map((s, i) => (
+          <SpeakerCard key={`${s.name}-${s.talk}`} speaker={s} hero={hero} index={i} />
         ))}
       </div>
     </>

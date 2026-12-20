@@ -9,9 +9,9 @@ export default function Faq() {
       </div>
       <div className="wrap faq-inner">
         <h2 className="h2-big">FAQ</h2>
-        <div className="faq-list">
-          {FAQ.map(({ q, a }) => (
-            <details key={q} className="faq-item">
+        <div className="faq-list" data-reveal>
+          {FAQ.map(({ q, a }, i) => (
+            <details key={q} className="faq-item" style={{ '--i': i }}>
               <summary className="faq-q">
                 {q}
                 <span className="plus" aria-hidden="true">+</span>

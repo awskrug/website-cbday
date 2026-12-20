@@ -43,14 +43,134 @@ export const FAQ = [
 ];
 
 // 발표자. 비어 있으면 "발표자 준비 중"이 표시된다.
-// 항목 모양: { name: '홍길동', cat: 'Serverless', bio: '소개 문장', talk: '발표 제목' }
+// 항목 모양: { name: '홍길동', cat: 'Serverless', talk: '발표 제목', bio: '자기소개', abstract: '발표 소개', photo: 'hong-gildong.jpg' }
+// abstract는 타임테이블의 "발표 소개"를 누르면 펼쳐진다.
+// photo는 src/assets/speakers/ 안의 256×256 JPG 파일 이름이다. 없으면 이름 첫 글자가 보인다.
 // cat은 아이콘 이름: Operation, Serverless, DevTools, Container, Security, AI Engineering, DB, AI, Community
-export const BUILDERS = [];
-export const HEROES = [];
+export const BUILDERS = [
+  {
+    name: '김동일',
+    cat: 'Serverless',
+    talk: 'SDD에서 Agent Team까지, Kiro Crew 기반 멀티 AI 자동화 여정',
+    bio: '소형가전 전문업체에서 백엔드 엔지니어로 활동 중인 Serverless CB입니다.',
+    abstract: 'SDD기반의 AI-DLC를 통해 개발 수명 주기를 자동화 하는 단계부터 멀티 AI Tool 기반 Agent Team으로 발전하는 과정을 공유합니다.',
+    photo: 'kim-dongil.jpg',
+  },
+  {
+    name: '이병호',
+    cat: 'Container',
+    talk: 'EKS 컴퓨팅 최적화 및 신기술에 대해서',
+    bio: '스타트업 씨드앤의 데브옵스 엔지니어로 인프라 및 CI/CD를 담당하고 있습니다. AWS Community Builder이자 AWSKRUG 오거나이저로 활동하고 있습니다.',
+    abstract: '새롭게 출시되는 EKS 오토모드 리소스 최적화에 대해서 살펴봅니다. 워크로드 수준의 자동리소스 최적화가 어떻게 진행 되는지 알아봅니다. 그리고 통합 속도 조절, 중단제어,노드 오버레이등 Karpenter 자동모드의 개선사항에 대해서도 알아봅니다. DRA를 이용한 GPU를 스케쥴링하는 방식에 대해서도 알아봅니다.',
+    photo: 'lee-byeongho.jpg',
+  },
+  {
+    name: '김선우',
+    cat: 'Container',
+    talk: 'AWS Emulator로 무비용으로 클라우드를 내 컴퓨터에서 재현해보자.',
+    bio: '개발자를 거쳐 Devops Engineer를 지나 현재는 클라우드 네이티브 강의 활동을 하고 있습니다. 컨테이너 CB로서 특히 ECS를 좋아합니다.',
+    abstract: '클라우드에 배포하지 않고 내 컴퓨터만으로 AWS를 테스트하는 AWS Emulator는 2026년 11월에 공개된 로컬 API Emulator로 200개 이상 서비스를 흉내 냅니다. 사이드 프로젝트 부터 굵직한 서비스까지 내 PC만으로 구현해내고 비용 조차 걱정할 필요없는 기능을 안내하고 직접 배포하는 방식으로 공유하고자 합니다.',
+    photo: 'kim-seonwoo.jpg',
+  },
+  {
+    name: '정영진',
+    cat: 'Operation',
+    talk: 'AWS Context를 업무 도구로 — 팀에서 반복되는 질문 하나로 도구를 만들기까지',
+    bio: 'AWSKRUG DevOps 오거나이저이자 AWS Community Builder인 DevOps 엔지니어입니다. AI로 팀의 반복 업무를 줄이며 실무 사례를 쌓아갑니다.',
+    abstract: '팀에서 같은 질문이 나올 때마다 누군가는 문서를 다시 찾습니다. “회의 때 출시일을 다음 주로 미뤘던 것 같은데, 최종적으로 언제로 정했고 이유가 뭐였죠?”라는 질문을 사례로, AWS Context를 활용해 업무 도구를 만드는 과정을 소개합니다. 어떤 문서를 연결하고, 답을 어디까지 맡기며, 사람이 무엇을 확인할지 살펴봅니다.',
+    photo: 'jung-youngjin.jpg',
+  },
+  {
+    name: '송승호',
+    cat: 'AI Engineering',
+    talk: 'Secure by design: 처음부터 안전하게 AWS AI Application 구축해보기',
+    bio: '고려대학교 정보보호대학원에서 AI Security를 연구하고 있습니다.',
+    abstract: 'Secure by Design 철학이 AWS의 AI Application 시스템에 어떻게 스며들었는지 살펴봅니다. 그리고 그 위에 쌓아 올린 AWS의 다양한 AI 보안 기술과 통제 수단을 통해 실제 AI 애플리케이션을 어떻게 안전하게 구축하고 운영할 수 있는지 알아봅니다.',
+    photo: 'song-seungho.jpg',
+  },
+  {
+    name: '임지훈',
+    cat: 'AI Engineering',
+    talk: '비싼 GPU, 제대로 활용하고 계신가요? - Amazon EKS에서 AI 워크로드 최적화',
+    bio: 'GS Neotek에서 AI Research Engineer로 일하고 있습니다. Kubernetes 기반 GPU 인프라와 Inference engineering에 관심이 많습니다.',
+    abstract: 'GPU 활용률을 높이면서도 급증하는 트래픽에 낮은 응답 지연을 유지하려면 어떻게 해야 할까요? AWS re:Invent 2026에서 소개된 DRA 기반 GPU 공유, Karpenter를 활용한 동적 자원 관리, 모델 로딩 및 추론 최적화 전략을 살펴봅니다. 또한 직접 GPU 플랫폼을 구축하며 경험한 기술적 고민과 인사이트를 공유합니다.',
+    photo: 'lim-jihun.jpg',
+  },
+  {
+    name: '문재승',
+    cat: 'Container',
+    talk: '대시보드 대신 AI에게 묻는 운영 re:Invent로 보는 AI 시대의 Observability',
+    bio: '뱅크샐러드에서 DevOps 엔지니어로 일하고 있습니다. AWS Community Container Builder 입니다.',
+    abstract: '대시보드 대신 "이 서비스 왜 이래?"라고 묻는 운영. re:Invent COP304를 바탕으로 텔레메트리 중앙화부터 CloudWatch Omni, DevOps Agent까지 AI 시대 관측과 운영의 변화를 소개합니다.',
+    photo: 'moon-jaeseung.jpg',
+  },
+  {
+    name: '최영훈',
+    cat: 'AI Engineering',
+    talk: 're:Invent에서 막 도착한 AWS Continuum, 먼저 열어보기',
+    bio: '메가존클라우드 기술지원 엔지니어이자 AWS Ambassador, Community Builder(AI Engineering)로, AI Agent 기반 운영에 관심이 많습니다.',
+    abstract: 're:Invent 2026에서 공개된 AWS Continuum 신기능을 게이트 프리뷰로 직접 써본 후기입니다. 데모 에이전트를 대상으로 탐지, 공급망 검증, 위협 대응이 실제로 어떻게 동작하는지 공유합니다.',
+    photo: 'choi-younghun.jpg',
+  },
+  {
+    name: '송상병',
+    cat: 'AI Engineering',
+    talk: '2026년의 LLM Gateway와 2027년의 Bedrock Gateway',
+    bio: 'MSP 기업에서 솔루션 아키텍트 업무를 맡고 있습니다. GenAI 전반으로 관심이 많습니다.',
+    abstract: '2026년의 LLM Gateway를 돌아보고, 2027년에 시작될 Bedrock Gateway 를 알아봅니다.',
+    photo: 'song-sangbyung.jpg',
+  },
+];
+
+export const HEROES = [
+  {
+    name: '변규현',
+    cat: 'Serverless',
+    talk: 'Serverless로 엔터프라이즈 노트 앱 만들기',
+    bio: 'AWS Serverless Hero 변규현입니다. 개인 노트와 팀 공동 편집을 한곳에서 지원하는 노트 앱 Notiker를 만들고 있습니다.',
+    abstract: '혼자 쓰던 노트를 팀과 함께 쓰고 싶어 Notiker를 만들었습니다. Lambda Web Functions로 동시 요청을 처리하고 DynamoDB Streams로 저장과 검색 색인을 분리한 이유를 소개합니다. 이어 Terraform으로 네 리전에 배포하고 S3와 Athena로 서비스 사용량을 분석하는 과정을 보여 드립니다.',
+    photo: 'byun-kyuhyun.jpg',
+  },
+  {
+    name: '박상운',
+    cat: 'Serverless',
+    talk: '리인벤트 기조연설로 살펴보는 AI가 슈퍼유저인 시대',
+    bio: '메가존클라우드의 AI Architect에서 고객의 수요를 AI Agent 기반으로 해결합니다.',
+    abstract: 'AWS의 기조연설에서 맷 가먼 AWS CEO는 AI가 이제 AWS의 슈퍼유저라고 선언했습니다. 이러한 시대를 AWS는 어떻게 바라보고 있고, 어떻게 준비하고 있는지 기조연설의 내용을 기반으로 살펴보겠습니다.',
+    photo: 'park-sangwoon.jpg',
+  },
+];
+
+// 트랙. 타임테이블 머리글은 "TRACK A · BUILDER EDITION", 모바일 탭은 "A · Builder"로 보인다.
+export const TRACKS = [
+  { id: 'A', name: 'Builder Edition', short: 'Builder', desc: 'AI로 일하는 빌더' },
+  { id: 'B', name: 'Performance Edition', short: 'Performance', desc: 'AI 인프라 & 플랫폼' },
+  { id: 'C', name: 'Secure Edition', short: 'Secure', desc: 'AI 시대의 운영 · 보안 · 트렌드' },
+];
+
+// 트랙 세션 한 칸. 발표 제목과 분야는 위 발표자 목록에서 가져온다.
+function session(name) {
+  const s = [...BUILDERS, ...HEROES].find((x) => x.name === name);
+  if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
+  return { title: s.talk, by: `${s.name} · ${s.cat}`, abstract: s.abstract };
+}
+const TO_BE_ANNOUNCED = { title: '세션 준비 중', by: 'AWS Hero · 추후 공개' };
 
 // 타임테이블. 비어 있으면 "타임테이블 준비 중"이 표시된다.
 // 전체 세션: { time: '13:00 ~ 13:50', title: '소개 및 기조 연설', by: '홍길동 · Operation' }
 // 휴식:     { time: '13:50 ~ 14:00', title: '휴식', isBreak: true }
-// 3트랙:    { time: '14:00 ~ 14:35', tracks: [{ title, by }, { title, by }, { title, by }] }
-// 제목에 "리인벤트"가 들어가면 RE:INVENT RECAP 배지가 붙는다.
-export const SLOTS = [];
+// 3트랙:    { time: '14:00 ~ 14:30', tracks: [session('홍길동'), session('김철수'), session('이영희')] }
+export const SLOTS = [
+  { time: '12:30 ~ 13:00', title: '입장 및 등록', isBreak: true },
+  { time: '13:00 ~ 13:50', title: '오프닝 & 키노트: 히어로 패널톡', by: '유정열 · 박태성 · 변규현' },
+  { time: '13:50 ~ 14:00', title: '휴식', isBreak: true },
+  { time: '14:00 ~ 14:30', tracks: [session('김동일'), session('송상병'), session('송승호')] },
+  { time: '14:30 ~ 14:45', title: '휴식', isBreak: true },
+  { time: '14:45 ~ 15:15', tracks: [session('변규현'), TO_BE_ANNOUNCED, session('박상운')] },
+  { time: '15:15 ~ 16:00', title: '긴 휴식: 간식 & CB Hub', isBreak: true },
+  { time: '16:00 ~ 16:30', tracks: [session('김선우'), session('이병호'), session('최영훈')] },
+  { time: '16:30 ~ 16:45', title: '휴식', isBreak: true },
+  { time: '16:45 ~ 17:15', tracks: [session('정영진'), session('임지훈'), session('문재승')] },
+  { time: '17:15 ~ 17:50', title: '퀴즈 세션' },
+  { time: '17:50 ~ 18:00', title: '마무리' },
+];

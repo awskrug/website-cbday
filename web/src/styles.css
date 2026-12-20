@@ -8,6 +8,9 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 
 .page {
   font-family: 'IBM Plex Sans KR', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   color: #231F1C;
   background-color: #C29A6B;
   min-width: 0;
@@ -320,7 +323,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .speaker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
 
 .flip { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px; font: inherit; color: inherit; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-.flip:hover { transform: translateY(-6px); }
+.flip:hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .flipin { display: grid; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .8, .25, 1.05); height: 100%; }
 .flip.on .flipin { transform: rotateY(180deg); }
 .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-height: 250px; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
@@ -337,6 +340,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .face-more { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #5E4E40; }
 .back-who { display: flex; align-items: center; gap: 16px; }
 .back-initial { width: 84px; height: 84px; flex: none; border-radius: 9999px; background: #C29A6B; box-shadow: 0 0 0 3px #FFFFFF; display: flex; align-items: center; justify-content: center; font: 700 30px/1 'IBM Plex Sans KR', sans-serif; color: #231F1C; }
+.back-photo { width: 84px; height: 84px; flex: none; border-radius: 9999px; object-fit: cover; background: #C29A6B; box-shadow: 0 0 0 3px #FFFFFF; }
 .back-names { display: flex; flex-direction: column; gap: 4px; }
 .back-name { font-size: 22px; font-weight: 600; }
 .back-cat { font-size: 14px; font-weight: 600; color: #D6B68D; }
@@ -377,6 +381,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .schedule-row { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); }
 .schedule-th { background: #231F1C; color: #FFFFFF; font: 700 14px/1 'Unbounded', sans-serif; letter-spacing: 0.02em; }
 .schedule-th > div { padding: 20px; }
+.schedule-th-track { display: flex; flex-direction: column; gap: 8px; }
+.schedule-th-desc { font: 600 13px/1.3 'IBM Plex Sans KR', sans-serif; letter-spacing: -0.02em; color: #D6B68D; }
 .schedule-th > div + div { border-left: 1px dashed #8A6440; }
 .schedule-tr { border-bottom: 1px dashed #C29A6B; background: #FFFFFF; }
 .schedule-tr.brk { background: #F3EADF; }
@@ -385,7 +391,11 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .schedule-track { padding: 18px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-left: 1px dashed #C29A6B; }
 .schedule-title { font-size: 16px; line-height: 1.45; font-weight: 600; }
 .schedule-by { font-size: 14px; color: #5E4E40; }
-.recap { background: #D1006F; color: #FFFFFF; font: 700 11px/1 'Unbounded', sans-serif; letter-spacing: 0.02em; padding: 6px 10px; border-radius: 9999px; }
+.session-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; padding: 4px 0; border: 0; background: none; font: 600 13px/1.2 'IBM Plex Sans KR', sans-serif; letter-spacing: -0.02em; color: #D1006F; cursor: pointer; }
+.has-about { cursor: pointer; transition: background-color .15s; }
+.schedule-track.has-about:hover { background: #FBF7F1; }
+.has-about:hover .session-more { color: #A80059; }
+.session-about { margin: 0; font-size: 14px; line-height: 1.65; color: #3B332C; }
 .schedule-mobile { flex-direction: column; gap: 14px; }
 .track-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .track-tab { min-height: 40px; padding: 8px 14px; border: 0; font: 600 14px 'IBM Plex Sans KR', sans-serif; cursor: pointer; background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 2px #FFFFFF; }
@@ -394,12 +404,13 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .mslot-time { font: 700 14px/1.2 'Unbounded', sans-serif; }
 .mslot-card { background: #FFFFFF; color: #231F1C; border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .mslot-track { font-size: 12px; font-weight: 600; color: #5E4E40; }
-.mslot-card .recap { font-size: 10px; padding: 5px 8px; letter-spacing: 0; }
 .mslot-title { font-size: 16px; line-height: 1.45; font-weight: 600; }
 .mslot-by { font-size: 13px; color: #5E4E40; }
 .mslot-all { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px dashed #D6B68D; border-bottom: 1px dashed #D6B68D; }
 .mslot-all-time { font: 700 12px/1.2 'Unbounded', sans-serif; white-space: nowrap; }
+.mslot-all-text { display: flex; flex-direction: column; gap: 2px; }
 .mslot-all-title { font-size: 15px; font-weight: 600; }
+.mslot-all-by { font-size: 13px; color: #ECE7DE; }
 
 /* ---------- 장소 ---------- */
 #venue { border-top: 3px dashed #231F1C; }
@@ -419,7 +430,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .venue-row-value { font-size: 17px; line-height: 1.6; font-weight: 600; }
 .venue-card-foot { border-top: 2px dashed #231F1C; padding: 20px 36px 24px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .barcode { display: flex; flex-direction: column; gap: 6px; min-width: 0; overflow: hidden; }
-.barcode-bars { display: flex; gap: 3px; height: 52px; }
+.barcode-bars { position: relative; display: flex; height: 52px; }
 .barcode-bars > div { flex: none; }
 .barcode-code { font: 600 12px/1 'Unbounded', sans-serif; letter-spacing: 0.08em; white-space: nowrap; }
 .venue-stamp { width: 112px; height: 112px; }
@@ -434,7 +445,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: 20px; font-weight: 600; }
-.plus { font-size: 28px; font-weight: 400; line-height: 1; transition: transform .25s; }
+.plus { font-size: 28px; font-weight: 400; line-height: 1; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 details[open] .plus { transform: rotate(45deg); }
 .faq-a { margin: 0 0 24px; font-size: 17px; line-height: 1.75; max-width: 40em; }
 
@@ -453,7 +464,7 @@ details[open] .plus { transform: rotate(45deg); }
 .footer-inner { max-width: 1240px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 32px 64px; }
 .footer-logo { height: 56px; display: block; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
-.footer-nav .navlink, .footer-note a { color: #FFFFFF; }
+.footer-nav .navlink, .footer-note .navlink, .footer-note .navlink:hover { color: #FFFFFF; }
 .footer-note { flex: 1 1 100%; margin: 0; font-size: 14px; line-height: 1.7; color: #FFFFFF; }
 
 /* ---------- 데스크톱/모바일 전환 ---------- */
@@ -484,7 +495,94 @@ details[open] .plus { transform: rotate(45deg); }
   .prep { padding: 32px 24px; }
 }
 
+/* 화면 밖에 있는 무한 애니메이션(히어로 컨베이어, 띠)은 멈춘다. usePauseOffscreen이 data-off를 붙인다. */
+[data-off], [data-off] * { animation-play-state: paused !important; }
+
+/* ---------- 스크롤 등장과 인터랙션 ----------
+   useReveal이 [data-reveal] 요소가 처음 화면에 들어올 때 .is-in을 붙인다(한 번만).
+   등장 전 숨김은 <html class="js-reveal">일 때만 걸린다. --i는 순서대로 늦게 나오게 하는 번호다.
+   등장 애니메이션은 backwards로 채워서, 끝난 뒤에는 원래 transform(호버, 기울기 등)이 그대로 동작한다. */
+.js-reveal .speaker-grid:not(.is-in) > .flip,
+.js-reveal .schedule-desk:not(.is-in) .schedule-row,
+.js-reveal .schedule-desk:not(.is-in) .schedule-tape,
+.js-reveal .schedule-mobile:not(.is-in) > .mslot,
+.js-reveal .venue-card-wrap:not(.is-in),
+.js-reveal .faq-list:not(.is-in) > .faq-item,
+.js-reveal .countdown-units:not(.is-in) > .countdown-unit { opacity: 0; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Speakers: 택배 상자가 떨어져 살짝 튕기며 자리를 잡는다 */
+.speaker-grid.is-in > .flip { animation: parcel-drop .7s cubic-bezier(.34, 1.45, .55, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes parcel-drop {
+  from { opacity: 0; transform: translateY(-56px) rotate(-5deg); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+/* Schedule: 테이프가 붙고, 줄이 위에서부터 차례로 들어온다 */
+.schedule-desk.is-in .schedule-row { animation: row-in .5s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i, -1) * 45ms + 200ms); }
+@keyframes row-in { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.schedule-desk.is-in .schedule-tape.l { animation: tape-l .45s cubic-bezier(.2, .8, .3, 1) backwards; }
+.schedule-desk.is-in .schedule-tape.r { animation: tape-r .45s cubic-bezier(.2, .8, .3, 1) .1s backwards; }
+@keyframes tape-l { from { opacity: 0; transform: rotate(-38deg) scaleX(0); } to { opacity: 1; transform: rotate(-38deg) scaleX(1); } }
+@keyframes tape-r { from { opacity: 0; transform: rotate(38deg) scaleX(0); } to { opacity: 1; transform: rotate(38deg) scaleX(1); } }
+.schedule-mobile.is-in > .mslot { animation: rise .45s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+
+/* Venue: 배송 라벨이 날아와 붙고, 테이프가 붙고, 도장이 쾅 찍히고, 바코드를 스캔한다 */
+.venue-card-wrap.is-in { animation: label-stick .75s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+@keyframes label-stick {
+  from { opacity: 0; transform: translate(90px, -50px) rotate(9deg) scale(1.04); }
+  50% { opacity: 1; }
+  to { opacity: 1; transform: rotate(-1.2deg); }
+}
+.venue-card-wrap.is-in .venue-tape { animation: tape-v .4s cubic-bezier(.2, .8, .3, 1) .55s backwards; }
+@keyframes tape-v { from { opacity: 0; transform: rotate(2deg) scaleX(0); } to { opacity: 1; transform: rotate(2deg) scaleX(1); } }
+.venue-card-wrap.is-in .venue-stamp { animation: stamp-slam .5s cubic-bezier(.5, 0, .3, 1.4) .8s backwards; }
+@keyframes stamp-slam {
+  from { opacity: 0; transform: scale(2.6) rotate(-40deg); }
+  60% { opacity: 1; transform: scale(.88) rotate(-12deg); }
+  to { opacity: 1; transform: rotate(-14deg); }
+}
+.barcode-bars::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #D1006F;
+  box-shadow: 0 0 10px 2px rgba(209, 0, 111, .55);
+  opacity: 0;
+  pointer-events: none;
+}
+.venue-card-wrap.is-in .barcode-bars::after { animation: scan 1.1s ease-in-out 1.3s; }
+.barcode:hover .barcode-bars::after { animation: scan-again 1.1s ease-in-out; }
+@keyframes scan { 0% { left: 0; opacity: 0; } 12%, 88% { opacity: 1; } 100% { left: calc(100% - 3px); opacity: 0; } }
+@keyframes scan-again { 0% { left: 0; opacity: 0; } 12%, 88% { opacity: 1; } 100% { left: calc(100% - 3px); opacity: 0; } }
+
+/* FAQ: 질문이 차례로 들어오고, 답은 부드럽게 열린다(지원 브라우저) */
+.faq-list.is-in > .faq-item { animation: rise .45s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+.faq-q { cursor: pointer; transition: color .2s, padding-left .25s; }
+.faq-q:hover { color: #D1006F; padding-left: 8px; }
+.faq-item[open] .faq-a { animation: rise .4s cubic-bezier(.2, .8, .3, 1); }
+@supports (interpolate-size: allow-keywords) {
+  .faq-list { interpolate-size: allow-keywords; }
+  .faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size .35s cubic-bezier(.2, .8, .3, 1), content-visibility .35s allow-discrete; }
+  .faq-item[open]::details-content { block-size: auto; }
+}
+
+/* 카운트다운: 숫자가 바뀔 때마다 출발 안내판처럼 판이 위에서 넘어온다 */
+.countdown-units.is-in > .countdown-unit { animation: rise .5s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+.countdown-unit { perspective: 500px; }
+.countdown-num { transform-origin: 50% 0; animation: flap .5s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+@keyframes flap { from { opacity: .3; transform: rotateX(-100deg); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal] *, [data-reveal] *::after, .countdown-num { animation: none !important; }
+  .faq-item::details-content { transition: none; }
+  .faq-q, .plus { transition: none; }
   .run * { animation: none !important; }
   .pin { transition: none; }
   .parcels, .marq { animation: none; }
