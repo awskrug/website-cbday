@@ -15,7 +15,7 @@ export default function Footer() {
         </nav>
         <p className="footer-note">
           본 행사는 AWS 공식 커뮤니티 멤버인 AWS Community Builder와 AWS Hero들이 주최합니다. 행동 강령 관련 문의:{' '}
-          <a href="mailto:awskrug.event@gmail.com">awskrug.event@gmail.com</a>
+          <a className="navlink" href="mailto:awskrug.event@gmail.com">awskrug.event@gmail.com</a>
         </p>
       </div>
     </footer>

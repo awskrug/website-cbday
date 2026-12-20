@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { BUILDERS, HEROES, SLOTS, TRACKS } from './data.js';
+import { CATEGORY_ICONS } from './assets/icons.js';
+import { speakerPhoto } from './assets/speakers/index.js';
+
+describe('data.js 발표자', () => {
+  const all = [...BUILDERS, ...HEROES];
+
+  it('2027 발표자 11명(빌더 9, 히어로 2)이 들어 있다', () => {
+    expect(BUILDERS).toHaveLength(9);
+    expect(HEROES).toHaveLength(2);
+  });
+
+  it.each(all.map((s) => [s.name, s]))('%s: 이름·제목·소개가 있고 분야 아이콘과 사진 파일이 있다', (_, s) => {
+    expect(s.name).toBeTruthy();
+    expect(s.talk).toBeTruthy();
+    expect(s.bio).toBeTruthy();
+    expect(s.abstract).toBeTruthy();
+    expect(CATEGORY_ICONS[s.cat]).toBeTruthy();
+    expect(speakerPhoto(s.photo)).toBeTruthy();
+  });
+});
+
+describe('data.js 타임테이블', () => {
+  const toMin = (hhmm) => {
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+  };
+  const ranges = SLOTS.map((slot) => slot.time.split(' ~ ').map(toMin));
+
+  it('시간이 겹치지 않고 순서대로 이어진다', () => {
+    ranges.forEach(([start, end], i) => {
+      expect(start, SLOTS[i].time).toBeLessThan(end);
+      if (i > 0) expect(start, SLOTS[i].time).toBeGreaterThanOrEqual(ranges[i - 1][1]);
+    });
+  });
+
+  it('트랙 슬롯마다 트랙 수만큼 세션이 있다', () => {
+    expect(TRACKS.map((t) => t.name)).toEqual(['Builder Edition', 'Performance Edition', 'Secure Edition']);
+    SLOTS.filter((slot) => slot.tracks).forEach((slot) => expect(slot.tracks).toHaveLength(TRACKS.length));
+  });
+
+  it('발표자 11명이 모두 트랙 세션에 한 번씩 나오고 제목이 발표자 카드와 같다', () => {
+    const sessions = SLOTS.flatMap((slot) => slot.tracks ?? []);
+    [...BUILDERS, ...HEROES].forEach((s) => {
+      const mine = sessions.filter((t) => t.by.startsWith(`${s.name} ·`));
+      expect(mine, s.name).toHaveLength(1);
+      expect(mine[0].title).toBe(s.talk);
+      expect(mine[0].abstract).toBe(s.abstract);
+    });
+  });
+});

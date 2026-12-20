@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import Speakers from './Speakers.jsx';
 
@@ -29,5 +29,44 @@ describe('Speakers', () => {
     const [first, second] = screen.getAllByRole('button', { pressed: false });
     expect(first).toHaveAccessibleDescription('서버리스를 좋아합니다.');
     expect(second).toHaveAccessibleDescription('데이터베이스를 좋아합니다.');
+  });
+
+  it('사진이 있으면 카드 뒷면에 사진을, 없으면 이름 첫 글자를 보인다', () => {
+    const { container } = render(
+      <Speakers builders={[{ ...builders[0], photo: 'kim-dongil.jpg' }, builders[1]]} heroes={[]} />,
+    );
+    const [withPhoto, without] = container.querySelectorAll('.back-who');
+    expect(withPhoto.querySelector('img.back-photo').getAttribute('src')).toMatch(/kim-dongil.*\.jpg/);
+    expect(withPhoto.querySelector('.back-initial')).toBeNull();
+    expect(without.querySelector('img')).toBeNull();
+    expect(without.querySelector('.back-initial')).toHaveTextContent('김');
+  });
+
+  describe('마우스 기울기', () => {
+    afterEach(() => {
+      delete window.matchMedia;
+    });
+
+    it('마우스가 있는 쪽 모서리가 눌리듯 카드가 기울고, 벗어나면 돌아온다', () => {
+      window.matchMedia = (q) => ({ matches: q.includes('hover: hover') });
+      render(<Speakers builders={builders} heroes={[]} />);
+      const card = screen.getAllByRole('button', { pressed: false })[0];
+      card.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 });
+      fireEvent.mouseMove(card, { clientX: 200, clientY: 0 });
+      expect(card.style.getPropertyValue('--ry')).toBe('6deg');
+      expect(card.style.getPropertyValue('--rx')).toBe('6deg');
+      fireEvent.mouseLeave(card);
+      expect(card.style.getPropertyValue('--ry')).toBe('');
+      expect(card.style.getPropertyValue('--rx')).toBe('');
+    });
+
+    it('터치 화면처럼 마우스를 올릴 수 없는 기기에서는 기울지 않는다', () => {
+      window.matchMedia = () => ({ matches: false });
+      render(<Speakers builders={builders} heroes={[]} />);
+      const card = screen.getAllByRole('button', { pressed: false })[0];
+      card.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 });
+      fireEvent.mouseMove(card, { clientX: 200, clientY: 0 });
+      expect(card.style.getPropertyValue('--ry')).toBe('');
+    });
   });
 });
