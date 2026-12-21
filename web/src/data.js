@@ -149,10 +149,12 @@ export const TRACKS = [
 ];
 
 // 트랙 세션 한 칸. 발표 제목과 분야는 위 발표자 목록에서 가져온다.
+// 히어로는 분야 뒤에 Hero를 붙여 빌더와 구분한다. 예: 변규현 · Serverless Hero
 function session(name) {
-  const s = [...BUILDERS, ...HEROES].find((x) => x.name === name);
+  const hero = HEROES.find((x) => x.name === name);
+  const s = hero ?? BUILDERS.find((x) => x.name === name);
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
-  return { title: s.talk, by: `${s.name} · ${s.cat}`, abstract: s.abstract };
+  return { title: s.talk, by: `${s.name} · ${s.cat}${hero ? ' Hero' : ''}`, abstract: s.abstract };
 }
 const TO_BE_ANNOUNCED = { title: '세션 준비 중', by: 'AWS Hero · 추후 공개' };
 
