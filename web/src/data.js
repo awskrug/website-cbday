@@ -67,7 +67,7 @@ export const BUILDERS = [
   {
     name: '김선우',
     cat: 'Container',
-    talk: 'AWS Emulator로 무비용으로 클라우드를 내 컴퓨터에서 재현해보자.',
+    talk: 'AWS Emulator로 요금 걱정없이 내 PC에서 먼저 재현',
     bio: '개발자를 거쳐 Devops Engineer를 지나 현재는 클라우드 네이티브 강의 활동을 하고 있습니다. 컨테이너 CB로서 특히 ECS를 좋아합니다.',
     abstract: '클라우드에 배포하지 않고 내 컴퓨터만으로 AWS를 테스트하는 AWS Emulator는 2026년 11월에 공개된 로컬 API Emulator로 200개 이상 서비스를 흉내 냅니다. 사이드 프로젝트 부터 굵직한 서비스까지 내 PC만으로 구현해내고 비용 조차 걱정할 필요없는 기능을 안내하고 직접 배포하는 방식으로 공유하고자 합니다.',
     photo: 'kim-seonwoo.jpg',
