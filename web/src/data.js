@@ -6,7 +6,7 @@ export const EVENT = {
   end: '18:00',
   weekdayKo: '토요일',
   // 참가 신청 링크. 비어 있으면 모든 신청 버튼이 "신청 준비 중"으로 표시된다.
-  applyUrl: '',
+  applyUrl: 'https://event-us.kr/awskrug/event/142749',
 };
 
 // 2026 값 그대로다. 2027 장소가 확정되면 고친다.

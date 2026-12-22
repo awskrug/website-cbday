@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BUILDERS, HEROES, SLOTS, TRACKS } from './data.js';
+import { BUILDERS, EVENT, HEROES, SLOTS, TRACKS } from './data.js';
 import { CATEGORY_ICONS } from './assets/icons.js';
 import { speakerPhoto } from './assets/speakers/index.js';
 
@@ -55,5 +55,11 @@ describe('data.js 타임테이블', () => {
     const byOf = (name) => sessions.find((t) => t.by.startsWith(`${name} ·`)).by;
     HEROES.forEach((h) => expect(byOf(h.name)).toBe(`${h.name} · ${h.cat} Hero`));
     BUILDERS.forEach((b) => expect(byOf(b.name)).toBe(`${b.name} · ${b.cat} CB`));
+  });
+});
+
+describe('참가 신청', () => {
+  it('신청 링크가 이벤터스 CB Day 2027 페이지다', () => {
+    expect(EVENT.applyUrl).toBe('https://event-us.kr/awskrug/event/142749');
   });
 });
