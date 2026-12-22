@@ -59,9 +59,9 @@ export const BUILDERS = [
   {
     name: '이병호',
     cat: 'Container',
-    talk: 'EKS 컴퓨팅 최적화 및 신기술에 대해서',
+    talk: 'AWS 컨테이너 서비스의 신기능 알아보기',
     bio: '스타트업 씨드앤의 데브옵스 엔지니어로 인프라 및 CI/CD를 담당하고 있습니다. AWS Community Builder이자 AWSKRUG 오거나이저로 활동하고 있습니다.',
-    abstract: '새롭게 출시되는 EKS 오토모드 리소스 최적화에 대해서 살펴봅니다. 워크로드 수준의 자동리소스 최적화가 어떻게 진행 되는지 알아봅니다. 그리고 통합 속도 조절, 중단제어,노드 오버레이등 Karpenter 자동모드의 개선사항에 대해서도 알아봅니다. DRA를 이용한 GPU를 스케쥴링하는 방식에 대해서도 알아봅니다.',
+    abstract: 're:Invent 2026 EKS·ECS 신기능 리캡 — EKS Auto Mode Resource Optimization(프리뷰)과 ECS Managed Instances의 Nitro Sandbox를 중심으로 “비용은 자동으로 줄이고, 격리는 더 강하게” 바뀐 점을 알아봅니다.',
     photo: 'lee-byeongho.jpg',
   },
   {
@@ -149,12 +149,12 @@ export const TRACKS = [
 ];
 
 // 트랙 세션 한 칸. 발표 제목과 분야는 위 발표자 목록에서 가져온다.
-// 히어로는 분야 뒤에 Hero를 붙여 빌더와 구분한다. 예: 변규현 · Serverless Hero
+// 분야 뒤에 히어로는 Hero, 빌더는 CB를 붙인다. 예: 변규현 · Serverless Hero, 김동일 · Serverless CB
 function session(name) {
   const hero = HEROES.find((x) => x.name === name);
   const s = hero ?? BUILDERS.find((x) => x.name === name);
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
-  return { title: s.talk, by: `${s.name} · ${s.cat}${hero ? ' Hero' : ''}`, abstract: s.abstract };
+  return { title: s.talk, by: `${s.name} · ${s.cat} ${hero ? 'Hero' : 'CB'}`, abstract: s.abstract };
 }
 const TO_BE_ANNOUNCED = { title: '세션 준비 중', by: 'AWS Hero · 추후 공개' };
 

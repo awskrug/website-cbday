@@ -50,10 +50,10 @@ describe('data.js 타임테이블', () => {
     });
   });
 
-  it('히어로 세션은 분야 뒤에 Hero를 붙여 빌더와 구분한다', () => {
+  it('분야 뒤에 히어로는 Hero, 빌더는 CB를 붙인다', () => {
     const sessions = SLOTS.flatMap((slot) => slot.tracks ?? []);
     const byOf = (name) => sessions.find((t) => t.by.startsWith(`${name} ·`)).by;
     HEROES.forEach((h) => expect(byOf(h.name)).toBe(`${h.name} · ${h.cat} Hero`));
-    BUILDERS.forEach((b) => expect(byOf(b.name)).toBe(`${b.name} · ${b.cat}`));
+    BUILDERS.forEach((b) => expect(byOf(b.name)).toBe(`${b.name} · ${b.cat} CB`));
   });
 });
