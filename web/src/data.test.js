@@ -6,9 +6,9 @@ import { speakerPhoto } from './assets/speakers/index.js';
 describe('data.js 발표자', () => {
   const all = [...BUILDERS, ...HEROES];
 
-  it('2027 발표자 11명(빌더 9, 히어로 2)이 들어 있다', () => {
+  it('2027 발표자 12명(빌더 9, 히어로 3)이 들어 있다', () => {
     expect(BUILDERS).toHaveLength(9);
-    expect(HEROES).toHaveLength(2);
+    expect(HEROES).toHaveLength(3);
   });
 
   it.each(all.map((s) => [s.name, s]))('%s: 이름·제목·소개가 있고 분야 아이콘과 사진 파일이 있다', (_, s) => {
@@ -40,7 +40,7 @@ describe('data.js 타임테이블', () => {
     SLOTS.filter((slot) => slot.tracks).forEach((slot) => expect(slot.tracks).toHaveLength(TRACKS.length));
   });
 
-  it('발표자 11명이 모두 트랙 세션에 한 번씩 나오고 제목이 발표자 카드와 같다', () => {
+  it('발표자 12명이 모두 트랙 세션에 한 번씩 나오고 제목이 발표자 카드와 같다', () => {
     const sessions = SLOTS.flatMap((slot) => slot.tracks ?? []);
     [...BUILDERS, ...HEROES].forEach((s) => {
       const mine = sessions.filter((t) => t.by.startsWith(`${s.name} ·`));
@@ -48,6 +48,11 @@ describe('data.js 타임테이블', () => {
       expect(mine[0].title).toBe(s.talk);
       expect(mine[0].abstract).toBe(s.abstract);
     });
+  });
+
+  it('비어 있는 트랙 세션(세션 준비 중)이 없다', () => {
+    const sessions = SLOTS.flatMap((slot) => slot.tracks ?? []);
+    expect(sessions.filter((t) => t.title === '세션 준비 중')).toEqual([]);
   });
 
   it('분야 뒤에 히어로는 Hero, 빌더는 CB를 붙인다', () => {

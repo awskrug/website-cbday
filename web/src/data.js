@@ -139,6 +139,15 @@ export const HEROES = [
     abstract: 'AWS의 기조연설에서 맷 가먼 AWS CEO는 AI가 이제 AWS의 슈퍼유저라고 선언했습니다. 이러한 시대를 AWS는 어떻게 바라보고 있고, 어떻게 준비하고 있는지 기조연설의 내용을 기반으로 살펴보겠습니다.',
     photo: 'park-sangwoon.jpg',
   },
+  {
+    name: '신재현',
+    // 시트의 분야는 ML/AI지만 히어로 분야는 Community다. 타임테이블에 "Community Hero"로 보인다.
+    cat: 'Community',
+    talk: '제 에이전트, 그린라이트인가요? 촉 말고 증명으로 답하는 자동추론',
+    bio: '배민에서 TPM으로 일하며 클라우드 비용 최적화를 담당하는 AWS Community Hero입니다. 새로 나온 AWS 서비스를 실무 관점에서 살펴보고 공유합니다.',
+    abstract: 'AI에게 일을 맡기려니 사고 칠까 봐 걱정되시죠? 시험 문제 몇 개를 잘 풀었다고 늘 잘하는 건 아니니까요. 자동추론은 "규칙이 깨지는 경우가 하나라도 있을까?"를 끝까지 따져 보는 기술입니다. 이 기술로 AI가 지킬 규칙을 점검하고, 어기면 막아 주는 AWS Greenlight를 직접 써 보고 좋은 점과 아쉬운 점을 들려드립니다.',
+    photo: 'shin-jaehyun.jpg',
+  },
 ];
 
 // 트랙. 타임테이블 머리글은 "TRACK A · BUILDER EDITION", 모바일 탭은 "A · Builder"로 보인다.
@@ -156,7 +165,6 @@ function session(name) {
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
   return { title: s.talk, by: `${s.name} · ${s.cat} ${hero ? 'Hero' : 'CB'}`, abstract: s.abstract };
 }
-const TO_BE_ANNOUNCED = { title: '세션 준비 중', by: 'AWS Hero · 추후 공개' };
 
 // 타임테이블. 비어 있으면 "타임테이블 준비 중"이 표시된다.
 // 전체 세션: { time: '13:00 ~ 13:50', title: '소개 및 기조 연설', by: '홍길동 · Operation' }
@@ -168,7 +176,7 @@ export const SLOTS = [
   { time: '13:50 ~ 14:00', title: '휴식', isBreak: true },
   { time: '14:00 ~ 14:30', tracks: [session('김동일'), session('송상병'), session('송승호')] },
   { time: '14:30 ~ 14:45', title: '휴식', isBreak: true },
-  { time: '14:45 ~ 15:15', tracks: [session('변규현'), TO_BE_ANNOUNCED, session('박상운')] },
+  { time: '14:45 ~ 15:15', tracks: [session('변규현'), session('신재현'), session('박상운')] },
   { time: '15:15 ~ 16:00', title: '긴 휴식: 간식 & CB Hub', isBreak: true },
   { time: '16:00 ~ 16:30', tracks: [session('김선우'), session('이병호'), session('최영훈')] },
   { time: '16:30 ~ 16:45', title: '휴식', isBreak: true },
