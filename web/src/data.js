@@ -156,7 +156,8 @@ function session(name) {
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
   return { title: s.talk, by: `${s.name} · ${s.cat} ${hero ? 'Hero' : 'CB'}`, abstract: s.abstract };
 }
-const TO_BE_ANNOUNCED = { title: '세션 준비 중', by: 'AWS Hero · 추후 공개' };
+// 발표자 공개 전이라 제목만 먼저 올린 세션. 발표자 카드와 소개는 없다.
+const TITLE_ONLY_HERO = { title: '제 에이전트, 그린라이트인가요? 촉 말고 증명으로 답하는 자동추론', by: 'AWS Hero · 추후 공개' };
 
 // 타임테이블. 비어 있으면 "타임테이블 준비 중"이 표시된다.
 // 전체 세션: { time: '13:00 ~ 13:50', title: '소개 및 기조 연설', by: '홍길동 · Operation' }
@@ -168,7 +169,7 @@ export const SLOTS = [
   { time: '13:50 ~ 14:00', title: '휴식', isBreak: true },
   { time: '14:00 ~ 14:30', tracks: [session('김동일'), session('송상병'), session('송승호')] },
   { time: '14:30 ~ 14:45', title: '휴식', isBreak: true },
-  { time: '14:45 ~ 15:15', tracks: [session('변규현'), TO_BE_ANNOUNCED, session('박상운')] },
+  { time: '14:45 ~ 15:15', tracks: [session('변규현'), TITLE_ONLY_HERO, session('박상운')] },
   { time: '15:15 ~ 16:00', title: '긴 휴식: 간식 & CB Hub', isBreak: true },
   { time: '16:00 ~ 16:30', tracks: [session('김선우'), session('이병호'), session('최영훈')] },
   { time: '16:30 ~ 16:45', title: '휴식', isBreak: true },
