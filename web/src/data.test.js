@@ -50,12 +50,11 @@ describe('data.js 타임테이블', () => {
     });
   });
 
-  it('14:45 Track B는 발표자 공개 전이라 제목만 보이고 소개는 없다', () => {
+  it('14:45 Track B는 발표자 공개 전이라 제목과 소개만 보인다', () => {
     const trackB = SLOTS.find((slot) => slot.time === '14:45 ~ 15:15').tracks[1];
-    expect(trackB).toEqual({
-      title: '제 에이전트, 그린라이트인가요? 촉 말고 증명으로 답하는 자동추론',
-      by: 'AWS Hero · 추후 공개',
-    });
+    expect(trackB.title).toBe('제 에이전트, 그린라이트인가요? 촉 말고 증명으로 답하는 자동추론');
+    expect(trackB.by).toBe('AWS Hero · 추후 공개');
+    expect(trackB.abstract).toMatch(/^AI에게 일을 맡기려니 .*좋은 점과 아쉬운 점을 들려드립니다\.$/);
   });
 
   it('분야 뒤에 히어로는 Hero, 빌더는 CB를 붙인다', () => {

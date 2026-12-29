@@ -156,8 +156,12 @@ function session(name) {
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
   return { title: s.talk, by: `${s.name} · ${s.cat} ${hero ? 'Hero' : 'CB'}`, abstract: s.abstract };
 }
-// 발표자 공개 전이라 제목만 먼저 올린 세션. 발표자 카드와 소개는 없다.
-const TITLE_ONLY_HERO = { title: '제 에이전트, 그린라이트인가요? 촉 말고 증명으로 답하는 자동추론', by: 'AWS Hero · 추후 공개' };
+// 발표자 공개 전이라 제목과 소개만 먼저 올린 세션. 발표자 카드는 없다.
+const TITLE_ONLY_HERO = {
+  title: '제 에이전트, 그린라이트인가요? 촉 말고 증명으로 답하는 자동추론',
+  by: 'AWS Hero · 추후 공개',
+  abstract: 'AI에게 일을 맡기려니 사고 칠까 봐 걱정되시죠? 시험 문제 몇 개를 잘 풀었다고 늘 잘하는 건 아니니까요. 자동추론은 "규칙이 깨지는 경우가 하나라도 있을까?"를 끝까지 따져 보는 기술입니다. 이 기술로 AI가 지킬 규칙을 점검하고, 어기면 막아 주는 AWS Greenlight를 직접 써 보고 좋은 점과 아쉬운 점을 들려드립니다.',
+};
 
 // 타임테이블. 비어 있으면 "타임테이블 준비 중"이 표시된다.
 // 전체 세션: { time: '13:00 ~ 13:50', title: '소개 및 기조 연설', by: '홍길동 · Operation' }
