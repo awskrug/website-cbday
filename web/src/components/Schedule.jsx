@@ -58,10 +58,10 @@ function DesktopTable({ slots, tracks }) {
                   </SessionCell>
                 ))
               ) : (
-                <div className="schedule-all">
+                <SessionCell className="schedule-all" abstract={slot.abstract}>
                   <div className="schedule-title">{slot.title}</div>
                   {slot.by && <div className="schedule-by">{slot.by}</div>}
-                </div>
+                </SessionCell>
               )}
             </div>
           ))}
@@ -101,10 +101,10 @@ function MobileList({ slots, tracks }) {
           ) : (
             <div className="mslot-all">
               <span className="mslot-all-time">{slot.time}</span>
-              <span className="mslot-all-text">
+              <SessionCell className="mslot-all-text" abstract={slot.abstract}>
                 <span className="mslot-all-title">{slot.title}</span>
                 {slot.by && <span className="mslot-all-by">{slot.by}</span>}
-              </span>
+              </SessionCell>
             </div>
           )}
         </div>

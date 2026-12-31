@@ -17,6 +17,7 @@ export const CATEGORY_ICONS = {
   Operation,
   Serverless,
   DevTools,
+  'Developer Tools': DevTools,
   Container,
   Security,
   'AI Engineering': AIEngineering,

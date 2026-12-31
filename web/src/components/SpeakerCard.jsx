@@ -49,6 +49,7 @@ export default function SpeakerCard({ speaker, hero = false, index = 0 }) {
           <span className="face-cat">
             {icon && <img src={icon} alt="" />}
             <span className="face-cat-name">{cat}</span>
+            {speaker.keynote && <span className="face-keynote">Keynote</span>}
             {hero && <span className="face-hero">Hero</span>}
           </span>
           <span className="face-talk">{talk}</span>

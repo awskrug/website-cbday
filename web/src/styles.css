@@ -334,6 +334,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .face-cat img { width: 32px; height: 32px; }
 .face-cat-name { font-size: 14px; font-weight: 600; color: #5E4E40; }
 .face-hero { margin-left: auto; background: #D1006F; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 9999px; }
+.face-keynote { margin-left: auto; background: #231F1C; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 9999px; }
+.face-keynote + .face-hero { margin-left: 6px; }
 .face-talk { font-size: 21px; line-height: 1.45; font-weight: 600; color: #231F1C; }
 .face-foot { margin-top: auto; border-top: 2px dashed #D1006F; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .face-name { font-size: 17px; font-weight: 600; color: #231F1C; }
@@ -393,7 +395,10 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .schedule-by { font-size: 14px; color: #5E4E40; }
 .session-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; padding: 4px 0; border: 0; background: none; font: 600 13px/1.2 'IBM Plex Sans KR', sans-serif; letter-spacing: -0.02em; color: #D1006F; cursor: pointer; }
 .has-about { cursor: pointer; transition: background-color .15s; }
-.schedule-track.has-about:hover { background: #FBF7F1; }
+.schedule-track.has-about:hover, .schedule-all.has-about:hover { background: #FBF7F1; }
+/* 키노트처럼 한 줄을 다 쓰는 세션: 버튼과 소개는 제목 아래 새 줄로 */
+.schedule-all .session-more { flex-basis: 100%; justify-content: flex-start; }
+.schedule-all .session-about { flex-basis: 100%; }
 .has-about:hover .session-more { color: #A80059; }
 .session-about { margin: 0; font-size: 14px; line-height: 1.65; color: #3B332C; }
 .schedule-mobile { flex-direction: column; gap: 14px; }
@@ -411,6 +416,9 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .mslot-all-text { display: flex; flex-direction: column; gap: 2px; }
 .mslot-all-title { font-size: 15px; font-weight: 600; }
 .mslot-all-by { font-size: 13px; color: #ECE7DE; }
+/* 모바일 전체 세션은 어두운 바탕이라 글자를 밝게 */
+.mslot-all .session-more, .mslot-all .has-about:hover .session-more { color: #FFFFFF; }
+.mslot-all .session-about { color: #F2E8DB; }
 
 /* ---------- 장소 ---------- */
 #venue { border-top: 3px dashed #231F1C; }

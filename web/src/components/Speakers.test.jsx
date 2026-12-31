@@ -42,6 +42,17 @@ describe('Speakers', () => {
     expect(without.querySelector('.back-initial')).toHaveTextContent('김');
   });
 
+  it('키노트 발표자 카드에는 Keynote 표시가 Hero 표시 앞에 붙는다', () => {
+    const heroes = [
+      { name: '가나다', cat: 'Serverless', bio: '소개', talk: '키노트 발표', keynote: true },
+      { name: '라마바', cat: 'Serverless', bio: '소개', talk: '트랙 발표' },
+    ];
+    const { container } = render(<Speakers builders={[]} heroes={heroes} />);
+    const [keynote, other] = container.querySelectorAll('.face-cat');
+    expect([...keynote.querySelectorAll('span')].map((el) => el.textContent)).toEqual(['Serverless', 'Keynote', 'Hero']);
+    expect(other.querySelector('.face-keynote')).toBeNull();
+  });
+
   describe('마우스 기울기', () => {
     afterEach(() => {
       delete window.matchMedia;

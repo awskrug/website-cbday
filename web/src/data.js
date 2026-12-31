@@ -46,7 +46,8 @@ export const FAQ = [
 // 항목 모양: { name: '홍길동', cat: 'Serverless', talk: '발표 제목', bio: '자기소개', abstract: '발표 소개', photo: 'hong-gildong.jpg' }
 // abstract는 타임테이블의 "발표 소개"를 누르면 펼쳐진다.
 // photo는 src/assets/speakers/ 안의 256×256 JPG 파일 이름이다. 없으면 이름 첫 글자가 보인다.
-// cat은 아이콘 이름: Operation, Serverless, DevTools, Container, Security, AI Engineering, DB, AI, Community
+// cat은 아이콘 이름: Operation, Serverless, Developer Tools, Container, Security, AI Engineering, DB, AI, Community
+// keynote: true면 카드에 Keynote 표시가 붙는다.
 export const BUILDERS = [
   {
     name: '김동일',
@@ -73,12 +74,12 @@ export const BUILDERS = [
     photo: 'kim-seonwoo.jpg',
   },
   {
-    name: '정영진',
-    cat: 'Operation',
-    talk: 'AWS Context를 업무 도구로 — 팀에서 반복되는 질문 하나로 도구를 만들기까지',
-    bio: 'AWSKRUG DevOps 오거나이저이자 AWS Community Builder인 DevOps 엔지니어입니다. AI로 팀의 반복 업무를 줄이며 실무 사례를 쌓아갑니다.',
-    abstract: '팀에서 같은 질문이 나올 때마다 누군가는 문서를 다시 찾습니다. “회의 때 출시일을 다음 주로 미뤘던 것 같은데, 최종적으로 언제로 정했고 이유가 뭐였죠?”라는 질문을 사례로, AWS Context를 활용해 업무 도구를 만드는 과정을 소개합니다. 어떤 문서를 연결하고, 답을 어디까지 맡기며, 사람이 무엇을 확인할지 살펴봅니다.',
-    photo: 'jung-youngjin.jpg',
+    name: '배진수',
+    cat: 'Developer Tools',
+    talk: '코드 리뷰를 넘어, 프로덕트 리뷰로',
+    bio: '글로벌 스타트업에서 프로덕트 엔지니어로 일하고 있습니다.',
+    abstract: '코드 리뷰를 승인하기 전, 변경된 소프트웨어를 직접 사용해 보셨나요? AWS Amplify Gen 3를 활용해 기존 백엔드는 그대로 유지하면서도 PR마다 제품을 직접 경험하고 검증할 수 있는 Preview 환경을 구축하는 방법을 소개합니다. 더불어 프로덕트 엔지니어링 관점에서 Preview가 갖는 의미를 이야기합니다.',
+    photo: 'bae-jinsu.jpg',
   },
   {
     name: '송승호',
@@ -115,7 +116,7 @@ export const BUILDERS = [
   {
     name: '송상병',
     cat: 'AI Engineering',
-    talk: '2026년의 LLM Gateway와 2027년의 Bedrock Gateway',
+    talk: 'Amazon Bedrock Gateway, 기존 LLM Gateway와 무엇이 다른가?',
     bio: 'MSP 기업에서 솔루션 아키텍트 업무를 맡고 있습니다. GenAI 전반으로 관심이 많습니다.',
     abstract: '2026년의 LLM Gateway를 돌아보고, 2027년에 시작될 Bedrock Gateway 를 알아봅니다.',
     photo: 'song-sangbyung.jpg',
@@ -138,6 +139,15 @@ export const HEROES = [
     bio: '메가존클라우드의 AI Architect에서 고객의 수요를 AI Agent 기반으로 해결합니다.',
     abstract: 'AWS의 기조연설에서 맷 가먼 AWS CEO는 AI가 이제 AWS의 슈퍼유저라고 선언했습니다. 이러한 시대를 AWS는 어떻게 바라보고 있고, 어떻게 준비하고 있는지 기조연설의 내용을 기반으로 살펴보겠습니다.',
     photo: 'park-sangwoon.jpg',
+    keynote: true,
+  },
+  {
+    name: '이상현',
+    cat: 'Serverless',
+    talk: 'Lambda MicroVM으로 안전한 에이전트를 serverless로 만들기',
+    bio: 'AWS Serverless Hero / 스타트업 창업자 입니다. https://www.mirror.work/ 를 만들었고, 지금은 기업들의 AI도입을 돕고 있습니다.',
+    abstract: '에이전트를 만들기 위해선 코딩이 가능한 sandbox 환경이 필수입니다. 이번 발표에서는 Lambda MicroVM을 활용해, 압도적으로 싼 가격으로 안전한 에이전트 sandbox를 serverless로 만드는 방법에 대해 알아봅니다.',
+    photo: 'lee-sanghyun.jpg',
   },
 ];
 
@@ -156,6 +166,11 @@ function session(name) {
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
   return { title: s.talk, by: `${s.name} · ${s.cat} ${hero ? 'Hero' : 'CB'}`, abstract: s.abstract };
 }
+// 전체 세션으로 여는 키노트. 제목 앞에 "오프닝 & 키노트:"가 붙고 발표 소개도 펼칠 수 있다.
+function keynote(name) {
+  const s = session(name);
+  return { ...s, title: `오프닝 & 키노트: ${s.title}` };
+}
 // 발표자 공개 전이라 제목과 소개만 먼저 올린 세션. 발표자 카드는 없다.
 const TITLE_ONLY_HERO = {
   title: '제 에이전트, 그린라이트인가요? 촉 말고 증명으로 답하는 자동추론',
@@ -169,15 +184,15 @@ const TITLE_ONLY_HERO = {
 // 3트랙:    { time: '14:00 ~ 14:30', tracks: [session('홍길동'), session('김철수'), session('이영희')] }
 export const SLOTS = [
   { time: '12:30 ~ 13:00', title: '입장 및 등록', isBreak: true },
-  { time: '13:00 ~ 13:50', title: '오프닝 & 키노트: 히어로 패널톡', by: '유정열 · 박태성 · 변규현' },
+  { time: '13:00 ~ 13:50', ...keynote('박상운') },
   { time: '13:50 ~ 14:00', title: '휴식', isBreak: true },
   { time: '14:00 ~ 14:30', tracks: [session('김동일'), session('송상병'), session('송승호')] },
   { time: '14:30 ~ 14:45', title: '휴식', isBreak: true },
-  { time: '14:45 ~ 15:15', tracks: [session('변규현'), TITLE_ONLY_HERO, session('박상운')] },
+  { time: '14:45 ~ 15:15', tracks: [session('변규현'), TITLE_ONLY_HERO, session('이상현')] },
   { time: '15:15 ~ 16:00', title: '긴 휴식: 간식 & CB Hub', isBreak: true },
   { time: '16:00 ~ 16:30', tracks: [session('김선우'), session('이병호'), session('최영훈')] },
   { time: '16:30 ~ 16:45', title: '휴식', isBreak: true },
-  { time: '16:45 ~ 17:15', tracks: [session('정영진'), session('임지훈'), session('문재승')] },
+  { time: '16:45 ~ 17:15', tracks: [session('배진수'), session('임지훈'), session('문재승')] },
   { time: '17:15 ~ 17:50', title: '퀴즈 세션' },
   { time: '17:50 ~ 18:00', title: '마무리' },
 ];

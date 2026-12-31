@@ -60,6 +60,22 @@ describe('Schedule', () => {
     expect(within(mobile).getByText('입장 및 등록')).toBeInTheDocument();
   });
 
+  it('전체 세션(키노트)에 소개가 있으면 데스크톱·모바일 모두 발표 소개를 펼칠 수 있다', () => {
+    const withKeynote = [
+      { time: '13:00 ~ 13:30', title: '키노트: 첫 발표', by: '라 · Serverless Hero', abstract: '키노트의 소개 문장입니다.' },
+      { time: '13:30 ~ 13:50', title: '히어로 패널톡', by: '가 · 나 · 다' },
+    ];
+    render(<Schedule slots={withKeynote} tracks={tracks} />);
+    const buttons = screen.getAllByRole('button', { name: /발표 소개/ });
+    const keynoteButtons = buttons.filter((b) => b.closest('.schedule-all, .mslot-all'));
+    expect(keynoteButtons).toHaveLength(2);
+    const about = document.getElementById(keynoteButtons[0].getAttribute('aria-controls'));
+    expect(about).not.toBeVisible();
+    fireEvent.click(keynoteButtons[0]);
+    expect(about).toBeVisible();
+    expect(about).toHaveTextContent('키노트의 소개 문장입니다.');
+  });
+
   it('발표 소개를 누르면 소개가 펼쳐지고 다시 누르면 접힌다', () => {
     render(<Schedule slots={slots} tracks={tracks} />);
     const table = screen.getByTestId('schedule-table');
