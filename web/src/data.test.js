@@ -59,7 +59,7 @@ describe('data.js 타임테이블', () => {
       {
         time: '13:00 ~ 13:50',
         parts: [
-          { title: `오프닝 & 키노트: ${park.talk}`, by: '박상운 · Serverless Hero', abstract: park.abstract },
+          { title: `오프닝 & 키노트: ${park.talk}`, by: '박상운 · Serverless Hero', abstract: park.abstract, aboutLabel: '키노트 소개' },
           { title: '히어로 패널톡', by: '유정열 · 박태성 · 변규현' },
         ],
       },

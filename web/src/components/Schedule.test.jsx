@@ -65,7 +65,7 @@ describe('Schedule', () => {
       {
         time: '13:00 ~ 13:50',
         parts: [
-          { title: '키노트: 첫 발표', by: '라 · Serverless Hero', abstract: '키노트의 소개 문장입니다.' },
+          { title: '키노트: 첫 발표', by: '라 · Serverless Hero', abstract: '키노트의 소개 문장입니다.', aboutLabel: '키노트 소개' },
           { title: '히어로 패널톡', by: '가 · 나 · 다' },
         ],
       },
@@ -76,7 +76,8 @@ describe('Schedule', () => {
     expect(within(row).getByText('히어로 패널톡')).toBeInTheDocument();
     expect(within(row).getByText('가 · 나 · 다')).toBeInTheDocument();
     expect(screen.getAllByText('히어로 패널톡')).toHaveLength(2); // 데스크톱 + 모바일
-    const buttons = screen.getAllByRole('button', { name: /발표 소개/ });
+    expect(screen.queryByRole('button', { name: /발표 소개/ })).toBeNull(); // 키노트 버튼은 "키노트 소개"로 보인다
+    const buttons = screen.getAllByRole('button', { name: /키노트 소개/ });
     const keynoteButtons = buttons.filter((b) => b.closest('.schedule-all, .mslot-all'));
     expect(keynoteButtons).toHaveLength(2);
     const about = document.getElementById(keynoteButtons[0].getAttribute('aria-controls'));

@@ -3,9 +3,9 @@ import { SLOTS, TRACKS } from '../data.js';
 import { ArrowsUp } from './marks.jsx';
 import Preparing from './Preparing.jsx';
 
-// 세션 한 칸. 발표 소개가 있으면 칸 어디를 눌러도 펼치고 접는다.
+// 세션 한 칸. 발표 소개가 있으면 칸 어디를 눌러도 펼치고 접는다. 버튼 글자는 label(기본 "발표 소개").
 // 키보드 사용자는 안의 "발표 소개" 버튼을 쓴다. 버튼 클릭도 칸으로 올라와 한 번만 토글된다.
-function SessionCell({ className, abstract, children }) {
+function SessionCell({ className, abstract, label = '발표 소개', children }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const toggle = () => {
@@ -17,7 +17,7 @@ function SessionCell({ className, abstract, children }) {
     <div className={`${className} has-about`} onClick={toggle}>
       {children}
       <button type="button" className="session-more" aria-expanded={open} aria-controls={id}>
-        발표 소개
+        {label}
         <span aria-hidden="true">{open ? '−' : '+'}</span>
       </button>
       <p id={id} className="session-about" hidden={!open}>
@@ -63,7 +63,7 @@ function DesktopTable({ slots, tracks }) {
               ) : (
                 <div className="schedule-all">
                   {partsOf(slot).map((p, i) => (
-                    <SessionCell key={i} className="schedule-part" abstract={p.abstract}>
+                    <SessionCell key={i} className="schedule-part" abstract={p.abstract} label={p.aboutLabel}>
                       <div className="schedule-title">{p.title}</div>
                       {p.by && <div className="schedule-by">{p.by}</div>}
                     </SessionCell>
@@ -110,7 +110,7 @@ function MobileList({ slots, tracks }) {
               <span className="mslot-all-time">{slot.time}</span>
               <div className="mslot-parts">
                 {partsOf(slot).map((p, i) => (
-                  <SessionCell key={i} className="mslot-all-text" abstract={p.abstract}>
+                  <SessionCell key={i} className="mslot-all-text" abstract={p.abstract} label={p.aboutLabel}>
                     <span className="mslot-all-title">{p.title}</span>
                     {p.by && <span className="mslot-all-by">{p.by}</span>}
                   </SessionCell>

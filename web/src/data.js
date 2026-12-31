@@ -166,10 +166,10 @@ function session(name) {
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
   return { title: s.talk, by: `${s.name} · ${s.cat} ${hero ? 'Hero' : 'CB'}`, abstract: s.abstract };
 }
-// 키노트. 제목 앞에 "오프닝 & 키노트:"가 붙고 발표 소개도 펼칠 수 있다.
+// 키노트. 제목 앞에 "오프닝 & 키노트:"가 붙고, 소개 버튼은 "키노트 소개"로 보인다.
 function keynote(name) {
   const s = session(name);
-  return { ...s, title: `오프닝 & 키노트: ${s.title}` };
+  return { ...s, title: `오프닝 & 키노트: ${s.title}`, aboutLabel: '키노트 소개' };
 }
 // 발표자 공개 전이라 제목과 소개만 먼저 올린 세션. 발표자 카드는 없다.
 const TITLE_ONLY_HERO = {
