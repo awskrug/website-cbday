@@ -40,8 +40,8 @@ describe('data.js 타임테이블', () => {
     SLOTS.filter((slot) => slot.tracks).forEach((slot) => expect(slot.tracks).toHaveLength(TRACKS.length));
   });
 
-  // 트랙 세션과 전체 세션(키노트)을 한데 모은 것
-  const allSessions = () => SLOTS.flatMap((slot) => slot.tracks ?? (slot.by ? [slot] : []));
+  // 트랙 세션, 한 줄 안의 세션들(키노트·패널톡), 전체 세션을 한데 모은 것
+  const allSessions = () => SLOTS.flatMap((slot) => slot.tracks ?? slot.parts ?? (slot.by ? [slot] : []));
 
   it('발표자 12명이 모두 타임테이블에 한 번씩 나오고 제목에 발표 제목이, 소개에 발표 소개가 들어간다', () => {
     [...BUILDERS, ...HEROES].forEach((s) => {
@@ -52,12 +52,18 @@ describe('data.js 타임테이블', () => {
     });
   });
 
-  it('13:00 ~ 13:50 한 줄이 박상운 키노트다', () => {
+  it('13:00 ~ 13:50 한 줄 안에 박상운 키노트와 히어로 패널톡이 함께 있다', () => {
     const park = HEROES.find((h) => h.name === '박상운');
+    expect(SLOTS.find((slot) => slot.time.startsWith('13:30'))).toBeUndefined(); // 두 줄로 나누지 않는다
     expect(SLOTS.filter((slot) => slot.time.startsWith('13:00'))).toEqual([
-      { time: '13:00 ~ 13:50', title: `오프닝 & 키노트: ${park.talk}`, by: '박상운 · Serverless Hero', abstract: park.abstract },
+      {
+        time: '13:00 ~ 13:50',
+        parts: [
+          { title: `오프닝 & 키노트: ${park.talk}`, by: '박상운 · Serverless Hero', abstract: park.abstract },
+          { title: '히어로 패널톡', by: '유정열 · 박태성 · 변규현' },
+        ],
+      },
     ]);
-    expect(SLOTS.find((slot) => slot.time.startsWith('13:30'))).toBeUndefined();
   });
 
   it('카드에 키노트 표시가 붙는 발표자는 박상운 한 명이다', () => {

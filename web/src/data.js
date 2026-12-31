@@ -166,7 +166,7 @@ function session(name) {
   if (!s) throw new Error(`타임테이블의 발표자 "${name}"가 BUILDERS/HEROES에 없습니다.`);
   return { title: s.talk, by: `${s.name} · ${s.cat} ${hero ? 'Hero' : 'CB'}`, abstract: s.abstract };
 }
-// 전체 세션으로 여는 키노트. 제목 앞에 "오프닝 & 키노트:"가 붙고 발표 소개도 펼칠 수 있다.
+// 키노트. 제목 앞에 "오프닝 & 키노트:"가 붙고 발표 소개도 펼칠 수 있다.
 function keynote(name) {
   const s = session(name);
   return { ...s, title: `오프닝 & 키노트: ${s.title}` };
@@ -180,11 +180,16 @@ const TITLE_ONLY_HERO = {
 
 // 타임테이블. 비어 있으면 "타임테이블 준비 중"이 표시된다.
 // 전체 세션: { time: '13:00 ~ 13:50', title: '소개 및 기조 연설', by: '홍길동 · Operation' }
+// 한 줄에 여럿: { time: '13:00 ~ 13:50', parts: [keynote('홍길동'), { title: '패널톡', by: '가 · 나 · 다' }] }
 // 휴식:     { time: '13:50 ~ 14:00', title: '휴식', isBreak: true }
 // 3트랙:    { time: '14:00 ~ 14:30', tracks: [session('홍길동'), session('김철수'), session('이영희')] }
 export const SLOTS = [
   { time: '12:30 ~ 13:00', title: '입장 및 등록', isBreak: true },
-  { time: '13:00 ~ 13:50', ...keynote('박상운') },
+  // 한 줄 안에 키노트와 패널톡이 함께 있다
+  {
+    time: '13:00 ~ 13:50',
+    parts: [keynote('박상운'), { title: '히어로 패널톡', by: '유정열 · 박태성 · 변규현' }],
+  },
   { time: '13:50 ~ 14:00', title: '휴식', isBreak: true },
   { time: '14:00 ~ 14:30', tracks: [session('김동일'), session('송상병'), session('송승호')] },
   { time: '14:30 ~ 14:45', title: '휴식', isBreak: true },

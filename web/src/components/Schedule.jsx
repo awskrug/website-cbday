@@ -27,6 +27,9 @@ function SessionCell({ className, abstract, children }) {
   );
 }
 
+// 전체 세션 한 줄에 들어가는 세션들. 키노트와 패널톡처럼 여럿이면 parts에 담는다.
+const partsOf = (slot) => slot.parts ?? [slot];
+
 function DesktopTable({ slots, tracks }) {
   return (
     <div className="only-d schedule-desk" data-reveal>
@@ -58,10 +61,14 @@ function DesktopTable({ slots, tracks }) {
                   </SessionCell>
                 ))
               ) : (
-                <SessionCell className="schedule-all" abstract={slot.abstract}>
-                  <div className="schedule-title">{slot.title}</div>
-                  {slot.by && <div className="schedule-by">{slot.by}</div>}
-                </SessionCell>
+                <div className="schedule-all">
+                  {partsOf(slot).map((p, i) => (
+                    <SessionCell key={i} className="schedule-part" abstract={p.abstract}>
+                      <div className="schedule-title">{p.title}</div>
+                      {p.by && <div className="schedule-by">{p.by}</div>}
+                    </SessionCell>
+                  ))}
+                </div>
               )}
             </div>
           ))}
@@ -101,10 +108,14 @@ function MobileList({ slots, tracks }) {
           ) : (
             <div className="mslot-all">
               <span className="mslot-all-time">{slot.time}</span>
-              <SessionCell className="mslot-all-text" abstract={slot.abstract}>
-                <span className="mslot-all-title">{slot.title}</span>
-                {slot.by && <span className="mslot-all-by">{slot.by}</span>}
-              </SessionCell>
+              <div className="mslot-parts">
+                {partsOf(slot).map((p, i) => (
+                  <SessionCell key={i} className="mslot-all-text" abstract={p.abstract}>
+                    <span className="mslot-all-title">{p.title}</span>
+                    {p.by && <span className="mslot-all-by">{p.by}</span>}
+                  </SessionCell>
+                ))}
+              </div>
             </div>
           )}
         </div>

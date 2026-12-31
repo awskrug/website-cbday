@@ -389,16 +389,17 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .schedule-tr { border-bottom: 1px dashed #C29A6B; background: #FFFFFF; }
 .schedule-tr.brk { background: #F3EADF; }
 .schedule-time { padding: 18px 20px; font: 600 14px/1.4 'Unbounded', sans-serif; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.schedule-all { grid-column: span 3; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.schedule-all { grid-column: span 3; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.schedule-part { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .schedule-track { padding: 18px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-left: 1px dashed #C29A6B; }
 .schedule-title { font-size: 16px; line-height: 1.45; font-weight: 600; }
 .schedule-by { font-size: 14px; color: #5E4E40; }
 .session-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; padding: 4px 0; border: 0; background: none; font: 600 13px/1.2 'IBM Plex Sans KR', sans-serif; letter-spacing: -0.02em; color: #D1006F; cursor: pointer; }
 .has-about { cursor: pointer; transition: background-color .15s; }
-.schedule-track.has-about:hover, .schedule-all.has-about:hover { background: #FBF7F1; }
+.schedule-track.has-about:hover { background: #FBF7F1; }
 /* 키노트처럼 한 줄을 다 쓰는 세션: 버튼과 소개는 제목 아래 새 줄로 */
-.schedule-all .session-more { flex-basis: 100%; justify-content: flex-start; }
-.schedule-all .session-about { flex-basis: 100%; }
+.schedule-part .session-more { flex-basis: 100%; justify-content: flex-start; }
+.schedule-part .session-about { flex-basis: 100%; }
 .has-about:hover .session-more { color: #A80059; }
 .session-about { margin: 0; font-size: 14px; line-height: 1.65; color: #3B332C; }
 .schedule-mobile { flex-direction: column; gap: 14px; }
@@ -413,6 +414,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .mslot-by { font-size: 13px; color: #5E4E40; }
 .mslot-all { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px dashed #D6B68D; border-bottom: 1px dashed #D6B68D; }
 .mslot-all-time { font: 700 12px/1.2 'Unbounded', sans-serif; white-space: nowrap; }
+.mslot-parts { display: flex; flex-direction: column; gap: 10px; }
 .mslot-all-text { display: flex; flex-direction: column; gap: 2px; }
 .mslot-all-title { font-size: 15px; font-weight: 600; }
 .mslot-all-by { font-size: 13px; color: #ECE7DE; }
